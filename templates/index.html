@@ -389,47 +389,93 @@
             flex-shrink: 0; /* Tasweer ko chota hone se rokta hai */
         }
         /*Testimonials*/
-        /* 🚨 AUTO-SCROLL TESTIMONIALS CSS (Half-Slided Layout) 🚨 */
-        .testimonial-slider-wrapper { 
-            position: relative; 
-            max-width: 100%; /* 👈 800px ki jagah 100% kar diya taake sides par jagah bane */
-            margin: 0 auto; 
-            overflow: hidden; 
+        /* 🚨 AUTO-SCROLL TESTIMONIALS CSS (Glassmorphism + Responsive) 🚨 */
+        #testimonials { position: relative; overflow: hidden; isolation: isolate; }
+        /* Soft blue glow behind the cards (same site blue) so the glass blur is visible */
+        #testimonials::before,
+        #testimonials::after {
+            content: ""; position: absolute; z-index: -1; border-radius: 50%;
+            filter: blur(70px); pointer-events: none;
         }
-        
-        .testimonial-slider-track { 
-            display: flex; 
-            gap: 30px; 
-            overflow-x: auto; 
-            scroll-snap-type: x mandatory; 
-            -ms-overflow-style: none; 
-            scrollbar-width: none; 
-            padding: 20px 0; 
-        }
-        
-        .testimonial-slider-track::-webkit-scrollbar { display: none; } 
-        
-        .testimonial-slider-track .testimonial-card {
-    flex: 0 0 85%; 
-    max-width: 450px; /* Desktop par size thora kam kiya taake square fit lagay */
-    aspect-ratio: 1 / 1; /* Yeh line card ko perfect square banati hai */
-    display: flex;
-    flex-direction: column;
-    justify-content: center; /* Text aur image ko square ke center mein rakhega */
-    scroll-snap-align: center; 
-    box-sizing: border-box;
-    opacity: 0.5; 
-    transition: opacity 0.4s ease;
-}
+        #testimonials::before { width: 420px; height: 420px; top: 8%; left: -90px; background: rgba(59, 130, 246, 0.28); }
+        #testimonials::after  { width: 460px; height: 460px; bottom: 0; right: -110px; background: rgba(96, 165, 250, 0.30); }
 
-        /* Jo card screen ke center mein hoga (active hoga), wo mukammal roshan ho jayega */
-        .testimonial-slider-track .testimonial-card:hover,
-        .testimonial-slider-track .testimonial-card:focus-within {
-            opacity: 1;
+        .testimonial-slider-wrapper { position: relative; max-width: 100%; margin: 0 auto; overflow: hidden; }
+
+        .testimonial-slider-track {
+            display: flex;
+            gap: 30px; /* JS ke cardWidth + 30 se match karta hai, change mat karna */
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            padding: 30px 0 40px;
         }
-        .testimonial-card { background-color: white; padding: 40px 50px; border-radius: 16px; box-shadow: 0 10px 30px -5px rgba(0,0,0,0.08); }
-        .testimonial-card p { font-size: 1.25rem; font-style: italic; color: #4B5563; line-height: 1.8; }
-        .client-info { display: flex; align-items: center; margin-top: 30px; }
+        .testimonial-slider-track::-webkit-scrollbar { display: none; }
+
+        .testimonial-slider-track .testimonial-card {
+            flex: 0 0 460px;            /* Desktop: fixed, balanced card width */
+            min-height: 290px;
+            display: flex;
+            flex-direction: column;
+            scroll-snap-align: center;
+            box-sizing: border-box;
+            opacity: 0.6;
+            transition: opacity 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .testimonial-slider-track .testimonial-card:hover,
+        .testimonial-slider-track .testimonial-card:focus-within { opacity: 1; }
+
+        /* GLASS CARD */
+        .testimonial-card {
+            position: relative;
+            padding: 44px 40px 32px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.70) 0%, rgba(255,255,255,0.28) 100%);
+            -webkit-backdrop-filter: blur(16px) saturate(160%);
+            backdrop-filter: blur(16px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            box-shadow: 0 12px 40px -8px rgba(59, 130, 246, 0.22),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+        /* Big quote mark in the site's primary blue */
+        .testimonial-card::before {
+            content: "\201C";
+            position: absolute; top: 6px; left: 26px;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 5rem; line-height: 1;
+            color: var(--primary-color); opacity: 0.25;
+            pointer-events: none;
+        }
+        .testimonial-card p {
+            flex: 1; margin: 12px 0 0;
+            font-size: 1.15rem; font-style: italic; color: #374151; line-height: 1.75;
+        }
+        @media (hover: hover) {
+            .testimonial-slider-track .testimonial-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 18px 48px -8px rgba(59, 130, 246, 0.32), inset 0 1px 0 rgba(255,255,255,0.9);
+            }
+        }
+        /* Tablet */
+        @media (max-width: 900px) {
+            .testimonial-slider-track .testimonial-card { flex: 0 0 min(420px, 78%); min-height: 270px; }
+            .testimonial-card { padding: 40px 32px 28px; }
+        }
+        /* Mobile */
+        @media (max-width: 600px) {
+            #testimonials::before { width: 260px; height: 260px; filter: blur(55px); }
+            #testimonials::after  { width: 280px; height: 280px; filter: blur(55px); }
+            .testimonial-slider-track { padding: 20px 0 30px; }
+            .testimonial-slider-track .testimonial-card { flex: 0 0 84%; min-height: 0; }
+            .testimonial-card { padding: 38px 22px 22px; border-radius: 20px; }
+            .testimonial-card::before { font-size: 4rem; top: 4px; left: 18px; }
+            .testimonial-card p { font-size: 1rem; line-height: 1.65; }
+            .testimonial-card .client-info { gap: 12px !important; }
+            .testimonial-card .client-info h3 { font-size: 1rem; }
+            .testimonial-card .client-info h5 { font-size: 0.8rem; }
+        }
+        .client-info { display: flex; align-items: center; margin-top: 30px; padding-top: 18px; border-top: 1px solid rgba(59, 130, 246, 0.15); }
         .client-img-placeholder { width: 60px; height: 60px; background-color: #E5E7EB; border-radius: 50%; margin-right: 15px; }
         
         /* FOOTER & CONTACT */
@@ -1408,7 +1454,7 @@ document.getElementById('leadForm').addEventListener('submit', async function(ev
                 if (Math.abs(sliderCenter - cardCenter) < 100) {
                     card.style.opacity = '1';
                 } else {
-                    card.style.opacity = '0.5';
+                    card.style.opacity = '0.6';
                 }
             });
         }
