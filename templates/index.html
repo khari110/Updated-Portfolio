@@ -241,15 +241,18 @@
 }
 
         .problem-question::after {
-    content: '+';
+    content: '';
     position: absolute;
-    top: 26px;
+    top: 30px;
     right: 32px;
-    color: var(--primary-color);
-    font-size: 1.6rem;
-    font-weight: 700;
-    line-height: 1;
-    transition: transform 0.3s ease; /* Animates the icon rotation */
+    width: 14px;
+    height: 14px;
+    /* Plus do lines se bana hai, is liye bilkul center se rotate hota hai */
+    background:
+        linear-gradient(var(--primary-color), var(--primary-color)) center / 100% 2px no-repeat,
+        linear-gradient(var(--primary-color), var(--primary-color)) center / 2px 100% no-repeat;
+    transform-origin: center;
+    transition: transform 0.3s ease;
 }
 
 .problem-box.active .problem-question::after {
@@ -269,7 +272,7 @@
 }
 
 .problem-box.active .problem-answer {
-    max-height: 200px; /* Adjust if your text exceeds this height */
+    max-height: 800px; /* lambay text ke liye kafi jagah */
     opacity: 1;
     margin-top: 15px; 
 }    
@@ -289,7 +292,7 @@
         @media (max-width: 600px) {
             .problem-box { padding: 22px 24px; }
             .problem-question { font-size: 1.05rem; padding-right: 30px; }
-            .problem-question::after { top: 22px; right: 22px; font-size: 1.4rem; }
+            .problem-question::after { top: 25px; right: 22px; width: 12px; height: 12px; }
         }
 
         
@@ -883,7 +886,7 @@
                     </div>
                     <div class="timeline-tags">
                         <!-- EDIT: apna time period yahan likhein -->
-                        <span class="timeline-badge">Sep, 2026 – Present</span>
+                        <span class="timeline-badge">Jan, 2026 – Present</span>
                     </div>
                 </div>
                 <div class="timeline-item timeline-item-row">
