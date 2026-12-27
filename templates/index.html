@@ -368,6 +368,17 @@
             #intro h1 { font-size: 2.2rem; }
         }
 
+        /* EVENTS PARTICIPATION */
+        #events { background-color: var(--secondary-color); color: var(--text-light); text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        #events h2 { color: white; margin: 0 0 10px; }
+        #events .subtitle { max-width: 700px; margin: 0 auto 48px; font-size: 1.125rem; color: #9CA3AF; }
+        .events-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+        .event-photo { aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #1F2937; border: 2px dashed rgba(255,255,255,0.2); display: flex; justify-content: center; align-items: center; color: #9CA3AF; }
+        .event-photo:has(img) { border: 1px solid rgba(255,255,255,0.1); }
+        .event-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        @media (max-width: 900px) { .events-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 600px) { .events-grid { grid-template-columns: 1fr; } }
+
         /* CERTIFICATIONS */
         #certifications { background-color: var(--secondary-color); color: var(--text-light); }
         #certifications h2 { color: white; }
@@ -913,6 +924,20 @@
                 </div>
             </div>
 
+        </div>
+    </section>
+
+    <section id="events">
+        <h2>Events Participation &amp; Impact</h2>
+        <p class="subtitle">Joining industry and community events to exchange ideas, build connections, and turn learning into practical outcomes.</p>
+
+        <!-- EDIT: tasveer lagane ke liye static folder mein image rakhein, phir <span> ki jagah yeh likhein:
+             <img src="{{ url_for('static', filename='event-1.jpg') }}" alt="Event ka naam aur tafseel" loading="lazy">
+             Nayi jagah chahiye to aik poora "event-photo" div copy kar lein. -->
+        <div class="events-grid">
+            <div class="event-photo"><img src="{{ url_for('static', filename='event-1.jpg') }}" alt="Event ka naam" loading="lazy"></div>
+            <div class="event-photo"><img src="{{ url_for('static', filename='event-1.jpg') }}" alt="Event ka naam" loading="lazy"></div>
+            <div class="event-photo"><span>Event photo 3</span></div>
         </div>
     </section>
 
