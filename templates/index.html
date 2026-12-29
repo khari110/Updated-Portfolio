@@ -380,9 +380,9 @@
         .events-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
         .event-photo { aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: white; border: 3px solid var(--secondary-color); display: flex; justify-content: center; align-items: center; color: #4B5563; }
         .event-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .event-photo:nth-child(1) img { object-position: 50% 75%; transform: scale(1.1); }
-        .event-photo:nth-child(2) img { transform: scale(1.1); }
-        .event-photo:nth-child(3) img { transform: scale(1.015); transform-origin: right center; }
+        .event-photo:nth-child(1) img { object-position: 50% 30%; transform: scale(1.1); }
+        .event-photo:nth-child(2) img { object-position: 50% 50%; transform: scale(1.01); transform-origin: 95% 50%; }
+        .event-photo:nth-child(3) img { object-position: 50% 84%; transform: scale(1.05); transform-origin: 75% center; }
         @media (max-width: 900px) { .events-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         @media (max-width: 600px) { .events-grid { grid-template-columns: 1fr; } }
 
